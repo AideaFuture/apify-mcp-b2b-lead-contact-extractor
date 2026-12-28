@@ -1,0 +1,33 @@
+{
+  "name": "apify-mcp-b2b-lead-contact-extractor",
+  "version": "1.0.0",
+  "description": "Zero-browser, zero-dependency Apify Actor & MCP tool for B2B lead generation and contact enrichment. Extracts verified emails (with deobfuscation & role classification), phones, social profiles, JSON-LD company metadata, tech stack, buying signals, and 0-100 lead scores into CRM-ready JSON.",
+  "type": "module",
+  "license": "MIT",
+  "author": "AideaFuture",
+  "main": "src/main.mjs",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/main.mjs",
+    "local": "node src/main.mjs --local",
+    "test": "node --test test/b2b-lead-extractor.test.mjs",
+    "check": "node --check src/ssrf-guard.mjs && node --check src/extractor.mjs && node --check src/crawler.mjs && node --check src/main.mjs && node --check test/b2b-lead-extractor.test.mjs"
+  },
+  "keywords": [
+    "apify",
+    "mcp",
+    "b2b",
+    "lead-generation",
+    "contact-enrichment",
+    "email-extractor",
+    "linkedin",
+    "tech-stack",
+    "crm",
+    "apollo",
+    "clay",
+    "zero-dependency",
+    "ai-agent"
+  ]
+}
