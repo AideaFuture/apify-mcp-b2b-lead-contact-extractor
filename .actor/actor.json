@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "apify-mcp-b2b-lead-contact-extractor",
+  "title": "MCP B2B Lead Contact & Tech-Stack Enrichment Extractor",
+  "description": "Fast, zero-browser B2B lead enrichment Actor & MCP tool. Extracts deobfuscated role-classified emails, phones, LinkedIn/social profiles, JSON-LD company metadata, 25+ SaaS tech signals, buying intent flags, and 0-100 lead scores.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-start"
+  },
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}
