@@ -1,0 +1,18 @@
+[
+  {
+    "actor-start": {
+      "eventTitle": "Actor run start",
+      "eventDescription": "Flat base fee to initialize the zero-browser enrichment runtime.",
+      "eventPriceUsd": 0.001,
+      "isPrimaryEvent": false
+    }
+  },
+  {
+    "company-enriched": {
+      "eventTitle": "Company lead enriched",
+      "eventDescription": "Charged once per successfully crawled company yielding at least one valid contact or structured company signal (email, phone, social profile, JSON-LD org, address, or tech stack). Network, HTTP 4xx/5xx, SSRF-blocked, and empty results are never charged.",
+      "eventPriceUsd": 0.015,
+      "isPrimaryEvent": true
+    }
+  }
+]
