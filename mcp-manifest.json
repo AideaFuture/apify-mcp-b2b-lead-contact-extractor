@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "name": "apify-mcp-b2b-lead-contact-extractor",
+  "title": "MCP B2B Lead Contact & Tech-Stack Enrichment Extractor",
+  "description": "Zero-browser MCP tool for B2B lead generation and contact enrichment. Crawls high-value same-origin pages (/contact, /about, /team, /pricing, /imprint) and extracts role-classified business emails (with [at]/[dot] deobfuscation), phone numbers, LinkedIn/social profiles, JSON-LD company metadata, 25+ SaaS tech stack signals, buying intent flags, and 0-100 lead scores.",
+  "pricing": {
+    "model": "pay-per-event",
+    "currency": "USD",
+    "events": [
+      { "name": "actor-start", "priceUsd": 0.001 },
+      { "name": "company-enriched", "priceUsd": 0.015 }
+    ]
+  },
+  "tools": [
+    {
+      "name": "enrich_b2b_leads",
+      "description": "Enrich public B2B company domains or URLs (or offline rawPages) with deduplicated business emails, phones, social profiles, company metadata, tech stack, buying signals, and a 0-100 lead quality score.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domains": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Company domains to enrich (e.g. ['apify.com'])."
+          },
+          "urls": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Explicit HTTP/HTTPS URLs to crawl and group by domain."
+          },
+          "rawPages": {
+            "type": "array",
+            "items": { "type": "object" },
+            "description": "Offline HTML page fixtures ([{ domain, url, html }])."
+          },
+          "maxPagesPerDomain": { "type": "integer", "default": 4, "minimum": 1, "maximum": 10 },
+          "followContactLinks": { "type": "boolean", "default": true },
+          "includeTechStack": { "type": "boolean", "default": true },
+          "concurrency": { "type": "integer", "default": 4, "minimum": 1, "maximum": 10 },
+          "timeoutMs": { "type": "integer", "default": 10000, "minimum": 1000, "maximum": 25000 },
+          "maxResponseBytes": { "type": "integer", "default": 2000000, "minimum": 16384, "maximum": 5000000 },
+          "includeMarkdownSummary": { "type": "boolean", "default": true }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    }
+  ]
+}
