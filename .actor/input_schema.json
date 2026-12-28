@@ -1,0 +1,89 @@
+{
+  "title": "MCP B2B Lead & Contact Enrichment Extractor Input",
+  "description": "Enrich public B2B domains or URLs with verified emails (role-classified & deobfuscated), phones, social profiles, JSON-LD company data, tech stack, buying signals, and a 0-100 lead quality score.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "domains": {
+      "title": "Company Domains",
+      "type": "array",
+      "description": "Public company domains to enrich (e.g. ['apify.com', 'stripe.com']). Automatically normalized to HTTPS and crawled for high-value contact pages.",
+      "editor": "stringList",
+      "default": ["apify.com"],
+      "prefill": ["apify.com"]
+    },
+    "urls": {
+      "title": "Direct URLs",
+      "type": "array",
+      "description": "Optional explicit HTTP/HTTPS URLs to crawl and enrich (grouped by company domain).",
+      "editor": "stringList"
+    },
+    "rawPages": {
+      "title": "Raw HTML Pages (Offline Mode)",
+      "type": "array",
+      "description": "Optional offline HTML fixtures ([{ domain, url, html }]) for deterministic CI testing or pre-fetched content enrichment.",
+      "editor": "json"
+    },
+    "maxPagesPerDomain": {
+      "title": "Max Pages per Domain",
+      "type": "integer",
+      "description": "Maximum number of same-origin pages fetched per company (homepage plus /contact, /about, /team, /pricing, /imprint, etc.).",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 10,
+      "default": 4,
+      "prefill": 4
+    },
+    "followContactLinks": {
+      "title": "Auto-Discover Contact & About Links",
+      "type": "boolean",
+      "description": "Follow same-origin contact, about, team, imprint, legal, careers, and pricing links discovered on the homepage.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "includeTechStack": {
+      "title": "Detect Tech Stack & Buying Signals",
+      "type": "boolean",
+      "description": "Detect CRM, chat, analytics, payment, scheduling, and web framework signals plus pricing/careers/demo flags.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "concurrency": {
+      "title": "Domain Concurrency",
+      "type": "integer",
+      "description": "Number of company domains enriched concurrently.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 10,
+      "default": 4,
+      "prefill": 4
+    },
+    "timeoutMs": {
+      "title": "HTTP Timeout (ms)",
+      "type": "integer",
+      "description": "Request timeout per fetched page in milliseconds.",
+      "editor": "number",
+      "minimum": 1000,
+      "maximum": 25000,
+      "default": 10000,
+      "prefill": 10000
+    },
+    "maxResponseBytes": {
+      "title": "Max Bytes per Page",
+      "type": "integer",
+      "description": "Maximum response bytes read per page before stopping.",
+      "editor": "number",
+      "minimum": 16384,
+      "maximum": 5000000,
+      "default": 2000000,
+      "prefill": 2000000
+    },
+    "includeMarkdownSummary": {
+      "title": "Include Agent-Ready Markdown Summary",
+      "type": "boolean",
+      "description": "Include a compact tokenOptimizedMarkdown lead brief ideal for MCP hosts, Clay, and outbound AI agents.",
+      "editor": "checkbox",
+      "default": true
+    }
+  }
+}
