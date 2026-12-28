@@ -1,0 +1,65 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "domain": { "type": "string", "description": "Normalized company domain." },
+    "status": { "type": "string", "description": "Enrichment status: ok, empty, or error." },
+    "companyName": { "type": "string", "description": "Best detected company name." },
+    "leadScore": { "type": "number", "description": "Lead quality score from 0 to 100." },
+    "leadGrade": { "type": "string", "description": "Letter grade derived from leadScore (A+ to F)." },
+    "primaryEmail": { "type": "string", "description": "Highest-confidence extracted business email or null." },
+    "primaryEmailRole": { "type": "string", "description": "Role classification of primaryEmail." },
+    "primaryPhone": { "type": "string", "description": "Primary normalized phone number or null." },
+    "linkedinCompanyUrl": { "type": "string", "description": "Normalized LinkedIn company URL or null." },
+    "twitterUrl": { "type": "string", "description": "Normalized X/Twitter profile URL or null." },
+    "githubUrl": { "type": "string", "description": "Normalized GitHub profile URL or null." },
+    "emailsCount": { "type": "number", "description": "Total deduplicated business emails extracted." },
+    "phonesCount": { "type": "number", "description": "Total deduplicated phone numbers extracted." },
+    "socialsCount": { "type": "number", "description": "Total unique social profile URLs extracted." },
+    "techStackCount": { "type": "number", "description": "Count of detected SaaS/infra technologies." },
+    "emails": { "type": "array", "description": "Detailed emails ({ email, role, matchesDomain, confidence, source })." },
+    "phones": { "type": "array", "description": "Detailed phone numbers ({ value, normalized, source })." },
+    "socials": { "type": "object", "description": "Social links grouped by platform." },
+    "company": { "type": "object", "description": "Structured metadata (name, legalName, description, address, copyright, jsonLdTypes, foundingDate, employeeCount)." },
+    "techStack": { "type": "array", "description": "Detected technologies ({ name, category })." },
+    "buyingSignals": { "type": "object", "description": "Boolean buying signals (hasPricingPage, hasCareersPage, hasDemoBooking, hasContactPage, hasSecurityOrLegalPage, hasBlogOrDocs)." },
+    "pagesCrawled": { "type": "array", "description": "Same-origin URLs fetched for this company." },
+    "summary": { "type": "string", "description": "Compact single-line CRM enrichment summary." },
+    "tokenOptimizedMarkdown": { "type": "string", "description": "Compact Markdown brief for MCP/AI sales agents." }
+  },
+  "views": {
+    "overview": {
+      "title": "B2B Leads Overview",
+      "transformation": {
+        "fields": [
+          "domain",
+          "companyName",
+          "leadScore",
+          "leadGrade",
+          "primaryEmail",
+          "primaryEmailRole",
+          "primaryPhone",
+          "linkedinCompanyUrl",
+          "techStackCount",
+          "status",
+          "summary"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "domain": { "label": "Domain", "format": "text" },
+          "companyName": { "label": "Company", "format": "text" },
+          "leadScore": { "label": "Score", "format": "number" },
+          "leadGrade": { "label": "Grade", "format": "text" },
+          "primaryEmail": { "label": "Primary Email", "format": "text" },
+          "primaryEmailRole": { "label": "Role", "format": "text" },
+          "primaryPhone": { "label": "Phone", "format": "text" },
+          "linkedinCompanyUrl": { "label": "LinkedIn", "format": "link" },
+          "techStackCount": { "label": "Tech Stack", "format": "number" },
+          "status": { "label": "Status", "format": "text" },
+          "summary": { "label": "Summary", "format": "text" }
+        }
+      }
+    }
+  }
+}
